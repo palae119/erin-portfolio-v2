@@ -276,3 +276,45 @@ section[id] { scroll-margin-top: 80px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* The opening spread pairs the introduction with Erin's BabyLovett packaging. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 92% 20%, #e5d7fc 0%, transparent 48%),
+              linear-gradient(122deg, #fff8ef 4%, #fce2e9 56%, #f6c3dc);
+}
+.hero-main { padding-block: clamp(42px, 6vw, 92px); }
+.hero-main::after {
+  content: "";
+  display: block;
+  aspect-ratio: 1.42;
+  background: white url("/images/portfolio/babylovett-cover.jpg") center / contain no-repeat;
+  border: clamp(6px, .7vw, 12px) solid white;
+  box-shadow: 0 12px 30px rgb(67 32 50 / 14%);
+  transform: rotate(2deg);
+}
+.hero h1 { font-size: clamp(54px, 7vw, 118px); line-height: 1.02; }
+.hero-main > p { font-size: clamp(20px, 1.8vw, 29px); }
+.project-link { display: block; }
+.project-link:focus-visible .circle-arrow { background: var(--pink); }
+.filter { font-size: 10px; min-height: 44px; }
+.filter.active { border-color: var(--accent); }
+.filter.active:hover { background: var(--pink); }
+@media (min-width: 901px) {
+  .hero-main { padding-right: 37%; }
+  .hero-main::after { position: absolute; right: 4.5%; top: 50%; width: 31%; transform: translateY(-50%) rotate(2deg); }
+}
+@media (max-width: 900px) {
+  .hero { min-height: auto; }
+  .hero-main { padding: 40px 0 24px; }
+  .hero h1 { font-size: clamp(34px, 8.8vw, 76px); }
+  .hero-main::after { width: min(94%, 450px); margin: 34px auto 6px; }
+  .hero-meta, .project-discipline { font-size: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-main > h1, .hero-main > p, .hero-actions { animation: introduction-in .5s ease-out backwards; }
+  .hero-main > p { animation-delay: .07s; }
+  .hero-actions { animation-delay: .13s; }
+  @keyframes introduction-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+}
